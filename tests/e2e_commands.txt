@@ -415,6 +415,11 @@ netexec nfs TARGET_HOST -u "" -p "" --enum-shares
 netexec nfs TARGET_HOST -u "" -p "" --get-file /NFStest/test/test.txt ../test.txt
 netexec nfs TARGET_HOST -u "" -p "" --put-file ../test.txt /NFStest/test
 netexec nfs TARGET_HOST -u "" -p "" --chmod 666 /NFStest/test/test.txt
+##### ISCSI
+netexec iscsi TARGET_HOST --targets
+netexec iscsi TARGET_HOST --luns
+netexec iscsi TARGET_HOST --target-name iqn.2026-12.local.test:chap -u LOGIN_USERNAME -p LOGIN_PASSWORD --luns
+netexec iscsi TARGET_HOST --target-name iqn.2026-12.local.test:open --dump-lun 0 ../lun0.img
 ##### PSQL
 netexec psql TARGET_HOST -u LOGIN_USERNAME -p LOGIN_PASSWORD
 netexec psql TARGET_HOST -u LOGIN_USERNAME -p LOGIN_PASSWORD --get-file /etc/passwd ../passwd
